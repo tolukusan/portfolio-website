@@ -76,15 +76,15 @@ test("the page does not mention Tolu's school", () => {
   assert.ok(!html.includes('href="#education"'));
 });
 
-test("profile card lists the character sheet rows and hides empty likes", () => {
+test("profile card lists the profile rows and hides empty likes", () => {
   const p = section("profile");
   const t = textOf(p);
   assert.match(p, /<dl/);
   for (const row of [
-    "Class",
-    "Base",
-    "Last guild",
-    "Main stats",
+    "Role",
+    "Location",
+    "Latest role",
+    "Core stack",
     "Backend developer",
     "Lagos, Nigeria",
     "Ibadan Digital Academy, Backend Developer (2026)",
@@ -94,23 +94,22 @@ test("profile card lists the character sheet rows and hides empty likes", () => 
   assert.doesNotMatch(t, /Likes|Dislikes/);
 });
 
-test("abilities uses one swatch tone per group and holds the code block", () => {
-  const a = section("abilities");
+test("skills uses one swatch tone per group and holds the code block", () => {
+  const a = section("skills");
   const tones = new Set([...a.matchAll(/data-tone="(\w+)"/g)].map((m) => m[1]));
   assert.deepEqual([...tones].sort(), ["mint", "orange", "sky", "yellow"]);
   assert.match(textOf(a), /colour notes/);
   assert.match(a, /stack\.config\.ts/);
-  assert.ok(!html.includes('id="skills"'));
 });
 
-test("hero introduces Tolu and offers the recruit action", () => {
+test("hero introduces Tolu and offers the contact action", () => {
   const h = section("about");
   const t = textOf(h);
   for (const s of [
     "Afolayan Iseoluwa",
     "(Tolu)",
     "I build software around complicated real-world workflows, where data integrity, automation, integrations and reliability matter.",
-    "Recruit this character",
+    "Get in touch",
     "Email me about a role",
     "See projects",
   ]) {
@@ -151,18 +150,17 @@ test("poses are decorative, sized, and lazy below the fold", () => {
   }
 });
 
-test("backstory lists both verified roles, newest first", () => {
-  const b = section("backstory");
+test("experience lists both verified roles, newest first", () => {
+  const b = section("experience");
   assert.match(b, /<ol/);
   const t = textOf(b);
-  for (const s of ["Backstory", "experience log", "Backend Developer", "Ibadan Digital Academy", "2026", "Low-Code Developer", "Ha-Shem Limited", "2024"]) {
+  for (const s of ["Experience", "Backend Developer", "Ibadan Digital Academy", "2026", "Low-Code Developer", "Ha-Shem Limited", "2024"]) {
     assert.ok(t.includes(s), s);
   }
   assert.ok(t.indexOf("Ibadan Digital Academy") < t.indexOf("Ha-Shem Limited"));
   assert.doesNotMatch(t, /Present/i);
   // integrations stay generic: no provider names
   assert.doesNotMatch(text, /Flutterwave|Mono|Cowrywise/);
-  assert.ok(!html.includes('id="experience"'));
 });
 
 const diagramLabels = {
@@ -212,13 +210,13 @@ test("one project per band, each with its own diagram and pose", () => {
   assert.match(bands[0], /data-featured="true"[\s\S]*Financial Ledger/);
 });
 
-test("add to party panel has recruit button and labelled sticker links", () => {
-  const c = section("party");
+test("contact panel has the contact button and labelled sticker links", () => {
+  const c = section("contact");
   const t = textOf(c);
   for (const s of [
-    "Add to party?",
+    "Let's work together",
     "Need a backend developer on your team? I'm open to roles.",
-    "Recruit this character",
+    "Get in touch",
     "Email",
     "GitHub",
     "LinkedIn",
@@ -226,7 +224,6 @@ test("add to party panel has recruit button and labelled sticker links", () => {
   ]) {
     assert.ok(t.includes(s), s);
   }
-  assert.ok(!html.includes('id="contact"'));
 });
 
 test("every mailto uses the one socialLinks email", () => {
@@ -234,7 +231,7 @@ test("every mailto uses the one socialLinks email", () => {
   assert.equal(mailtos.size, 1);
 });
 
-const sections = ["profile", "projects", "abilities", "backstory", "quests", "party"];
+const sections = ["profile", "projects", "skills", "experience", "achievements", "contact"];
 
 test("header links to every section, in page order", () => {
   const header = html.slice(html.indexOf("<header"), html.indexOf("</header>"));
@@ -243,7 +240,7 @@ test("header links to every section, in page order", () => {
   assert.deepEqual(hrefs, sections);
   const positions = sections.map((id) => html.indexOf(`id="${id}"`));
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
-  assert.match(textOf(header), /Add to party/);
+  assert.match(textOf(header), /Contact/);
   assert.match(header, /href="mailto:/);
 });
 
@@ -275,7 +272,7 @@ test("peek figure is a button that opens a labelled contact dialog", () => {
   assert.ok(labelId && html.includes(`id="${labelId}"`), "dialog label missing");
   const body = html.slice(start, html.indexOf("</button>", html.indexOf("peek.webp", start)));
   const t = textOf(body);
-  for (const s of ["Email", "Copy", "GitHub", "LinkedIn", "WhatsApp", "Recruit this character"]) {
+  for (const s of ["Email", "Copy", "GitHub", "LinkedIn", "WhatsApp", "Get in touch"]) {
     assert.ok(t.includes(s), s);
   }
   assert.match(body, /href="mailto:/);
@@ -311,8 +308,8 @@ test("diagram labels use readable font sizes", () => {
 test("poses on dark bands get a cream outline", () => {
   assert.match(css, /\.on-dark img\[data-pose\]\{filter:drop-shadow\(/);
   // the contact band is dark and holds a pose
-  assert.match(section("party"), /class="[^"]*on-dark/);
-  assert.match(section("party"), /data-pose=/);
+  assert.match(section("contact"), /class="[^"]*on-dark/);
+  assert.match(section("contact"), /data-pose=/);
 });
 
 test("pose motion only runs for people who have not asked for reduced motion", () => {
@@ -363,17 +360,17 @@ test("tab title and description name the role without the old wording", () => {
   assert.doesNotMatch(raw, /Backend-leaning/i);
 });
 
-test("side quests band lists the verified achievements and teaching", () => {
-  const q = section("quests");
+test("achievements band lists the verified achievements and teaching", () => {
+  const q = section("achievements");
   const t = textOf(q);
-  for (const s of ["Side quests", "Cisco National Hackathon", "2nd place", "Girls in ICT", "Rotary International", "web development"]) {
+  for (const s of ["Achievements", "Cisco National Hackathon", "2nd place", "Girls in ICT", "Rotary International", "web development"]) {
     assert.ok(t.includes(s), s);
   }
   assert.match(q, /data-pose=/);
 });
 
-test("abilities cover the CV's skill areas with generic integrations", () => {
-  const t = textOf(section("abilities"));
+test("skills cover the CV's skill areas with generic integrations", () => {
+  const t = textOf(section("skills"));
   for (const s of ["DevOps", "Docker", "GitHub Actions", "Business apps", "Power Apps", "Google Apps Script", "Integrations", "Payment APIs", "KYC", "Load testing"]) {
     assert.ok(t.includes(s), s);
   }

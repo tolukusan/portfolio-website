@@ -49,7 +49,7 @@ export default function PeekContact() {
   // hero has its own figure and notes in that corner, and the contact band
   // already shows everything the bubble would.
   useEffect(() => {
-    const targets = ["about", "party"]
+    const targets = ["about", "contact"]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     if (!targets.length || !("IntersectionObserver" in window)) {
@@ -158,7 +158,7 @@ export default function PeekContact() {
           href={emailHref}
           className="mt-4 flex items-center justify-center rounded-brutal-sm border-3 border-ink bg-orange px-4 py-2.5 font-display font-bold shadow-brutal-sm hover:-translate-y-0.5"
         >
-          {hero.recruitLabel}
+          {hero.contactLabel}
         </a>
       </div>
 

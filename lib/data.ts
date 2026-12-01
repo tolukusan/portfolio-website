@@ -1,14 +1,14 @@
 export const navSections = [
   { id: "profile", label: "Profile" },
   { id: "projects", label: "Projects" },
-  { id: "abilities", label: "Abilities" },
-  { id: "backstory", label: "Backstory" },
-  { id: "quests", label: "Side quests" },
-  { id: "party", label: "Add to party" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "achievements", label: "Achievements" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
-export const party = {
-  heading: "Add to party?",
+export const contact = {
+  heading: "Let's work together",
   line: "Need a backend developer on your team? I'm open to roles.",
 } as const;
 
@@ -17,8 +17,8 @@ export const hero = {
   nickname: "Tolu",
   pitch:
     "I build software around complicated real-world workflows, where data integrity, automation, integrations and reliability matter.",
-  recruitLabel: "Recruit this character",
-  recruitHint: "Email me about a role",
+  contactLabel: "Get in touch",
+  contactHint: "Email me about a role",
   projectsLabel: "See projects",
 } as const;
 
@@ -30,20 +30,20 @@ export const heroNotes = [
 ] as const;
 
 export type Profile = {
-  characterClass: string;
+  role: string;
   base: string;
-  guild: string;
-  mainStats: readonly string[];
+  latestRole: string;
+  coreStack: readonly string[];
   bio: string;
   likes?: readonly string[];
   dislikes?: readonly string[];
 };
 
 export const profile: Profile = {
-  characterClass: "Backend developer",
+  role: "Backend developer",
   base: "Lagos, Nigeria",
-  guild: "Ibadan Digital Academy, Backend Developer (2026)",
-  mainStats: ["TypeScript", "Node.js", "NestJS", "PostgreSQL"],
+  latestRole: "Ibadan Digital Academy, Backend Developer (2026)",
+  coreStack: ["TypeScript", "Node.js", "NestJS", "PostgreSQL"],
   bio: "Backend-focused developer who builds fintech systems, workflow automation and internal business tools: the application logic, data models and transaction workflows underneath. I like improving how systems and teams work, and explaining them to the people who use them.",
 };
 
@@ -143,7 +143,7 @@ export const projects = [
 ] as const;
 
 // Achievements and teaching, from the Work Experience doc.
-export const quests = [
+export const achievements = [
   {
     title: "2nd place, Cisco National Hackathon",
     year: "2021",

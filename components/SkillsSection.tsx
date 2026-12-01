@@ -14,9 +14,9 @@ const swatchClasses: Record<Tone, string> = {
 // The light feature strip: one column per skill group.
 export default function SkillsSection() {
   return (
-    <section id="abilities" className="band border-b-3 border-ink bg-white">
+    <section id="skills" className="band border-b-3 border-ink bg-white">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:py-24 lg:px-8 lg:py-32">
-        <SectionHeading title="Abilities" note="colour notes" />
+        <SectionHeading title="Skills" note="colour notes" />
 
         {/* 3px ink gaps on an ink background draw the grid lines, for any
             number of groups */}

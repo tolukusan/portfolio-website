@@ -26,8 +26,8 @@ export default function Header() {
           href={emailHref}
           className="justify-self-end rounded-brutal-sm border-3 border-ink bg-orange px-3 py-1.5 font-display text-sm font-bold text-ink shadow-brutal-sm transition-transform hover:-translate-y-0.5 sm:px-4"
         >
-          <span className="lg:hidden">Recruit</span>
-          <span className="hidden lg:inline">{hero.recruitLabel}</span>
+          <span className="lg:hidden">Contact</span>
+          <span className="hidden lg:inline">{hero.contactLabel}</span>
         </a>
       </div>
     </header>

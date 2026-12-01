@@ -42,10 +42,10 @@ export default function Hero() {
           <div className="flex flex-wrap items-start gap-4">
             <div className="flex flex-col gap-1.5">
               <a href={emailHref} className={`${buttonBase} bg-orange`}>
-                {hero.recruitLabel}
+                {hero.contactLabel}
               </a>
               <span className="font-mono text-xs text-ink/70">
-                {hero.recruitHint}
+                {hero.contactHint}
               </span>
             </div>
             <a href="#projects" className={`${buttonBase} bg-cream`}>

@@ -4,7 +4,7 @@ import ProfileCard from "@/components/ProfileCard";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import ExperienceSection from "@/components/ExperienceSection";
-import QuestsSection from "@/components/QuestsSection";
+import AchievementsSection from "@/components/AchievementsSection";
 import ContactPanel from "@/components/ContactPanel";
 import Footer from "@/components/Footer";
 import PeekContact from "@/components/PeekContact";
@@ -20,7 +20,7 @@ export default function Home() {
         <ProjectsSection />
         <SkillsSection />
         <ExperienceSection />
-        <QuestsSection />
+        <AchievementsSection />
         <ContactPanel />
       </main>
       <Footer />

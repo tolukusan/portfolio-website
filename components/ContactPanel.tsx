@@ -1,25 +1,25 @@
-import { emailHref, hero, party, socialLinks } from "@/lib/data";
+import { emailHref, hero, contact, socialLinks } from "@/lib/data";
 import { iconMap } from "./icons";
 import AnimatedPose from "./AnimatedPose";
 
 export default function ContactPanel() {
   return (
     <section
-      id="party"
+      id="contact"
       className="band on-dark border-b-3 border-ink bg-ink text-cream"
     >
       <div className="mx-auto grid min-h-[min(90svh,820px)] max-w-7xl grid-cols-1 gap-x-16 px-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:px-8">
         <div className="flex flex-col justify-center py-16 sm:py-20 lg:py-24">
           <h2 className="font-display text-5xl font-bold tracking-tight sm:text-7xl">
-            {party.heading}
+            {contact.heading}
           </h2>
-          <p className="mt-4 max-w-xl text-lg text-cream/90">{party.line}</p>
+          <p className="mt-4 max-w-xl text-lg text-cream/90">{contact.line}</p>
 
           <a
             href={emailHref}
             className="mt-8 inline-flex w-fit items-center justify-center rounded-brutal-sm border-3 border-ink bg-orange px-6 py-4 font-display text-lg font-bold text-ink shadow-brutal-white transition-all hover:-translate-y-0.5"
           >
-            {hero.recruitLabel}
+            {hero.contactLabel}
           </a>
 
           <ul className="mt-10 flex flex-wrap gap-3">
@@ -46,7 +46,7 @@ export default function ContactPanel() {
           </ul>
         </div>
 
-        {/* points left, back at the Recruit button */}
+        {/* points left, back at the contact button */}
         <div className="flex items-end justify-center">
           <AnimatedPose
             pose="point"

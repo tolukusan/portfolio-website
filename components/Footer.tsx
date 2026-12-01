@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 font-mono text-xs">
         <span className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-mint" />
-          SYSTEM STATUS: ONLINE
+          Open to backend roles
         </span>
       </div>
     </footer>

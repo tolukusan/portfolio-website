@@ -5,11 +5,11 @@ import SplitBand from "./SplitBand";
 export default function ExperienceSection() {
   return (
     <SplitBand
-      id="backstory"
+      id="experience"
       staging={{ pose: "sit", how: "sit", side: "left", flip: true }}
       className="bg-cream"
     >
-      <SectionHeading title="Backstory" note="experience log" />
+      <SectionHeading title="Experience" />
       <ol className="ml-2 mt-10 flex flex-col gap-8 border-l-3 border-ink pl-8">
         {experience.map((role) => (
           <li key={role.role} className="relative">
