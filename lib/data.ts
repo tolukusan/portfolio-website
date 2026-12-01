@@ -9,7 +9,7 @@ export const navSections = [
 
 export const contact = {
   heading: "Let's work together",
-  line: "Need a developer on your team? I'm open to roles.",
+  line: "Need a developer on your team?",
 } as const;
 
 export const hero = {
@@ -174,9 +174,7 @@ export const stack = {
   queue: ["Redis", "BullMQ"],
   frontend: ["React", "Next.js"],
   infra: ["Docker", "GitHub Actions", "Nginx"],
-} as const;
-
-// open to backend roles`;
+} as const;`;
 
 export const socialLinks = [
   { label: "GitHub", href: "https://github.com/tolukusan", icon: "github" },
