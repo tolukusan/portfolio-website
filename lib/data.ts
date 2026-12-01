@@ -9,7 +9,7 @@ export const navSections = [
 
 export const contact = {
   heading: "Let's work together",
-  line: "Need a backend developer on your team? I'm open to roles.",
+  line: "Need a developer on your team? I'm open to roles.",
 } as const;
 
 export const hero = {
