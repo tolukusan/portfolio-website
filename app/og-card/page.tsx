@@ -37,7 +37,7 @@ export default function OgCard() {
           {hero.name} <span className="text-cream/70">({hero.nickname})</span>
         </p>
         <p className="font-mono text-[26px] uppercase tracking-wider text-yellow">
-          Backend Developer
+          Software Developer
         </p>
       </div>
     </div>

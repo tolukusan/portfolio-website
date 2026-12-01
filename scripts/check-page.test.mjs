@@ -81,25 +81,24 @@ test("profile card lists the profile rows and hides empty likes", () => {
   const t = textOf(p);
   assert.match(p, /<dl/);
   for (const row of [
-    "Role",
     "Location",
-    "Latest role",
+    "Most recently at",
     "Core stack",
-    "Backend developer",
     "Lagos, Nigeria",
-    "Ibadan Digital Academy, Backend Developer (2026)",
+    "Ibadan Digital Academy",
   ]) {
     assert.ok(t.includes(row), row);
   }
   assert.doesNotMatch(t, /Likes|Dislikes/);
 });
 
-test("skills uses one swatch tone per group and holds the code block", () => {
+test("skills uses one swatch tone and one icon per group", () => {
   const a = section("skills");
   const tones = new Set([...a.matchAll(/data-tone="(\w+)"/g)].map((m) => m[1]));
   assert.deepEqual([...tones].sort(), ["mint", "orange", "sky", "yellow"]);
   assert.match(textOf(a), /colour notes/);
-  assert.match(a, /stack\.config\.ts/);
+  const icons = [...a.matchAll(/data-icon="(\w+)"[^>]*>\s*<svg/g)].map((m) => m[1]);
+  assert.equal(new Set(icons).size, 8, "each skill group has its own icon");
 });
 
 test("hero introduces Tolu and offers the contact action", () => {
@@ -110,7 +109,7 @@ test("hero introduces Tolu and offers the contact action", () => {
     "(Tolu)",
     "I build software around complicated real-world workflows, where data integrity, automation, integrations and reliability matter.",
     "Get in touch",
-    "Email me about a role",
+    "send a message",
     "See projects",
   ]) {
     assert.ok(t.includes(s), s);
@@ -215,7 +214,7 @@ test("contact panel has the contact button and labelled sticker links", () => {
   const t = textOf(c);
   for (const s of [
     "Let's work together",
-    "Need a backend developer on your team? I'm open to roles.",
+    "Need a developer on your team?",
     "Get in touch",
     "Email",
     "GitHub",
@@ -356,7 +355,7 @@ test("the header carries no name wordmark (the hero's h1 names him)", () => {
 test("tab title and description name the role without the old wording", () => {
   const title = raw.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
   assert.match(title, /Afolayan Iseoluwa/);
-  assert.match(title, /Backend Developer/);
+  assert.match(title, /Software Developer/);
   assert.doesNotMatch(raw, /Backend-leaning/i);
 });
 
@@ -386,7 +385,7 @@ test("TOLU is a liquid-filled word that stays solid for reduced motion", () => {
 
 test("profile tiles fill with cream on hover and invert their text", () => {
   const tiles = section("profile").match(/<div[^>]*class="[^"]*fill-tile[^"]*"/g) ?? [];
-  assert.equal(tiles.length, 3);
+  assert.equal(tiles.length, 2);
   assert.match(css, /\.fill-tile:hover:before\{[^}]*transform:translateY\(0\)/);
   assert.match(css, /\.fill-tile>\*\{mix-blend-mode:difference/);
 });
@@ -398,7 +397,7 @@ test("link previews: absolute image URL, large card, 1200x630", () => {
   assert.match(raw, /<meta property="og:image:height" content="630"/);
   assert.match(raw, /<meta property="og:image:alt" content="[^"]*waving[^"]*"/);
   assert.match(raw, /<meta name="twitter:card" content="summary_large_image"/);
-  assert.match(raw, /<meta property="og:title" content="Afolayan Iseoluwa \(Tolu\) \| Backend Developer"/);
+  assert.match(raw, /<meta property="og:title" content="Afolayan Iseoluwa \(Tolu\) \| Software Developer"/);
   // the card source page is development-only: in production it is a 404
   const card = ".next/server/app/og-card.html";
   if (existsSync(card)) {

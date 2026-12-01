@@ -18,7 +18,7 @@ export const hero = {
   pitch:
     "I build software around complicated real-world workflows, where data integrity, automation, integrations and reliability matter.",
   contactLabel: "Get in touch",
-  contactHint: "Email me about a role",
+  contactHint: "send a message",
   projectsLabel: "See projects",
 } as const;
 
@@ -30,7 +30,6 @@ export const heroNotes = [
 ] as const;
 
 export type Profile = {
-  role: string;
   base: string;
   latestRole: string;
   coreStack: readonly string[];
@@ -40,22 +39,21 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  role: "Backend developer",
   base: "Lagos, Nigeria",
-  latestRole: "Ibadan Digital Academy, Backend Developer (2026)",
+  latestRole: "Ibadan Digital Academy",
   coreStack: ["TypeScript", "Node.js", "NestJS", "PostgreSQL"],
-  bio: "Backend-focused developer who builds fintech systems, workflow automation and internal business tools: the application logic, data models and transaction workflows underneath. I like improving how systems and teams work, and explaining them to the people who use them.",
+  bio: "Most of my work is fintech systems, workflow automation and internal business tools: the application logic, data models and transaction workflows underneath. I like improving how systems and teams work, and explaining them to the people who use them.",
 };
 
 export const skillGroups = [
-  { label: "Languages", tone: "yellow", skills: ["TypeScript", "JavaScript", "Python", "SQL"] },
-  { label: "Backend", tone: "orange", skills: ["Node.js", "NestJS", "FastAPI", "Flask", "Django", "REST APIs"] },
-  { label: "Data and queues", tone: "mint", skills: ["PostgreSQL", "Prisma", "SQLite", "Redis", "BullMQ"] },
-  { label: "Frontend", tone: "sky", skills: ["React", "Next.js", "Tailwind CSS"] },
-  { label: "DevOps", tone: "orange", skills: ["Docker", "GitHub Actions", "CI/CD", "Nginx", "VPS deployment"] },
-  { label: "Business apps", tone: "mint", skills: ["Power Apps", "Power Automate", "SharePoint", "Google Apps Script", "ERPNext"] },
-  { label: "Integrations", tone: "sky", skills: ["Payment APIs", "KYC APIs", "Savings APIs", "Webhooks"] },
-  { label: "Testing and AI", tone: "yellow", skills: ["Auth and transaction tests", "Load testing", "AI-assisted workflows"] },
+  { label: "Languages", tone: "yellow", icon: "code", skills: ["TypeScript", "JavaScript", "Python", "SQL"] },
+  { label: "Backend", tone: "orange", icon: "server", skills: ["Node.js", "NestJS", "FastAPI", "Flask", "Django", "REST APIs"] },
+  { label: "Data and queues", tone: "mint", icon: "database", skills: ["PostgreSQL", "Prisma", "SQLite", "Redis", "BullMQ"] },
+  { label: "Frontend", tone: "sky", icon: "browser", skills: ["React", "Next.js", "Tailwind CSS"] },
+  { label: "DevOps", tone: "orange", icon: "container", skills: ["Docker", "GitHub Actions", "CI/CD", "Nginx", "VPS deployment"] },
+  { label: "Business apps", tone: "mint", icon: "workflow", skills: ["Power Apps", "Power Automate", "SharePoint", "Google Apps Script", "ERPNext"] },
+  { label: "Integrations", tone: "sky", icon: "plug", skills: ["Payment APIs", "KYC APIs", "Savings APIs", "Webhooks"] },
+  { label: "Testing and AI", tone: "yellow", icon: "sparkle", skills: ["Auth and transaction tests", "Load testing", "AI-assisted workflows"] },
 ] as const;
 
 // From Tolu's Work Experience doc (the CV source of truth). Years only.

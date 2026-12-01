@@ -20,9 +20,9 @@ const hand = Caveat({
   variable: "--font-hand",
 });
 
-const title = "Afolayan Iseoluwa (Tolu) | Backend Developer";
+const title = "Afolayan Iseoluwa (Tolu) | Software Developer";
 const description =
-  "Tolu builds reliable backend systems (ledgers, job queues, automation) and the interfaces on top of them, with TypeScript, NestJS and PostgreSQL.";
+  "Tolu builds reliable systems (ledgers, job queues, automation) and the interfaces on top of them, with TypeScript, NestJS and PostgreSQL.";
 
 export const metadata: Metadata = {
   // Link previews need absolute image URLs; the preview image itself is

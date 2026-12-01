@@ -1,6 +1,6 @@
-import { codeSnippet, skillGroups } from "@/lib/data";
-import CodeBlock from "./CodeBlock";
+import { skillGroups } from "@/lib/data";
 import SectionHeading from "./SectionHeading";
+import { categoryIcons } from "./icons";
 
 type Tone = (typeof skillGroups)[number]["tone"];
 
@@ -21,12 +21,17 @@ export default function SkillsSection() {
         {/* 3px ink gaps on an ink background draw the grid lines, for any
             number of groups */}
         <div className="mt-12 grid grid-cols-1 gap-[3px] border-y-3 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((group) => (
+          {skillGroups.map((group) => {
+            const Icon = categoryIcons[group.icon];
+            return (
             <div key={group.label} className="flex flex-col gap-5 bg-white px-0 py-8 sm:px-6">
               <span
                 aria-hidden="true"
-                className={`h-14 w-14 rounded-brutal-sm border-3 border-ink ${swatchClasses[group.tone]}`}
-              />
+                data-icon={group.icon}
+                className={`flex h-14 w-14 items-center justify-center rounded-brutal-sm border-3 border-ink text-ink ${swatchClasses[group.tone]}`}
+              >
+                <Icon className="h-8 w-8" />
+              </span>
               <h3 className="font-display text-2xl font-bold">{group.label}</h3>
               <ul className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
@@ -44,11 +49,8 @@ export default function SkillsSection() {
                 ))}
               </ul>
             </div>
-          ))}
-        </div>
-
-        <div className="mt-12 max-w-2xl">
-          <CodeBlock code={codeSnippet} />
+            );
+          })}
         </div>
       </div>
     </section>

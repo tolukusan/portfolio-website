@@ -37,3 +37,76 @@ export const iconMap = {
   email: EmailIcon,
   whatsapp: WhatsappIcon,
 } as const;
+
+// Category icons for the skill swatches: thick ink line drawings to match
+// the 3px borders.
+type IconProps = React.SVGProps<SVGSVGElement>;
+
+function LineIcon({ children, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.25}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const categoryIcons = {
+  code: (p: IconProps) => (
+    <LineIcon {...p}>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+    </LineIcon>
+  ),
+  server: (p: IconProps) => (
+    <LineIcon {...p}>
+      <rect x="3" y="4" width="18" height="7" rx="1.5" />
+      <rect x="3" y="13" width="18" height="7" rx="1.5" />
+      <path d="M7 7.5h.01M7 16.5h.01" />
+    </LineIcon>
+  ),
+  database: (p: IconProps) => (
+    <LineIcon {...p}>
+      <ellipse cx="12" cy="5" rx="8" ry="3" />
+      <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+      <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+    </LineIcon>
+  ),
+  browser: (p: IconProps) => (
+    <LineIcon {...p}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M2 9h20M6 6.5h.01M9 6.5h.01" />
+    </LineIcon>
+  ),
+  container: (p: IconProps) => (
+    <LineIcon {...p}>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5Z" />
+      <path d="m3 8 9 5 9-5M12 13v8" />
+    </LineIcon>
+  ),
+  workflow: (p: IconProps) => (
+    <LineIcon {...p}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="8.5" y="14" width="7" height="7" rx="1" />
+      <path d="M6.5 10v2h11v-2M12 12v2" />
+    </LineIcon>
+  ),
+  plug: (p: IconProps) => (
+    <LineIcon {...p}>
+      <path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0ZM12 18v4" />
+    </LineIcon>
+  ),
+  sparkle: (p: IconProps) => (
+    <LineIcon {...p}>
+      <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z" />
+      <path d="M19 15v4M17 17h4" />
+    </LineIcon>
+  ),
+} as const;

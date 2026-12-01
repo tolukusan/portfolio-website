@@ -1,13 +1,12 @@
 import { profile } from "@/lib/data";
 
-// The dark band: three profile facts, then the core stack
+// The dark band: two profile facts, then the core stack
 // and the bio.
 export default function ProfileCard() {
   const { likes, dislikes } = profile;
   const tiles = [
-    { term: "Role", value: profile.role, n: "01" },
-    { term: "Location", value: profile.base, n: "02" },
-    { term: "Latest role", value: profile.latestRole, n: "03" },
+    { term: "Location", value: profile.base, n: "01" },
+    { term: "Most recently at", value: profile.latestRole, n: "02" },
   ];
 
   return (
@@ -20,7 +19,7 @@ export default function ProfileCard() {
           <h2 className="font-display text-3xl font-bold sm:text-4xl">Profile</h2>
         </div>
 
-        <dl className="mt-10 grid gap-5 md:grid-cols-3">
+        <dl className="mt-10 grid gap-5 md:grid-cols-2">
           {tiles.map((tile) => (
             <div
               key={tile.term}
@@ -39,7 +38,7 @@ export default function ProfileCard() {
               </div>
             </div>
           ))}
-          <div className="md:col-span-3 md:flex md:items-baseline md:gap-6">
+          <div className="md:col-span-2 md:flex md:items-baseline md:gap-6">
             <dt className="font-mono text-xs uppercase tracking-wider text-cream/80">
               Core stack
             </dt>
